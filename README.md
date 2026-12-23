@@ -44,7 +44,11 @@ The cost is the reference price from ENSE, the Portuguese energy agency. It incl
 
 The dates matter. The ENSE price for a given day follows the market of the day before, so last week's market is in the prices from Tuesday to Monday. Notebook 01 shows how I checked it.
 
-The model explains the weekly change in the pump price with cost rises and cuts in that week and the three weeks before, and last week's change in the pump price. It is estimated by OLS with Newey-West standard errors.
+The model explains the weekly change in the pump price with rises and cuts in the cost, in that week and the three before, and last week's change in the pump price:
+
+$$\Delta p_t = \alpha + \rho \, \Delta p_{t-1} + \sum_{k=0}^{3} \beta_k^{+} \Delta c_{t-k}^{+} + \sum_{k=0}^{3} \beta_k^{-} \Delta c_{t-k}^{-} + \varepsilon_t$$
+
+It is estimated by OLS with Newey-West standard errors. The question is the same as in Bacon (1991), who called it "rockets and feathers". I use changes because the prices themselves are not stationary.
 
 | Diesel | Rise, first week | Cut, first week | p-value, first three weeks | p-value, total |
 |---|---|---|---|---|
@@ -52,7 +56,14 @@ The model explains the weekly change in the pump price with cost rises and cuts 
 | Only 2022 and 2026 | 0.83 | 0.72 | 0.002 | 0.754 |
 | Without 2022 and 2026 | 0.81 | 0.65 | 0.955 | 0.992 |
 
-A p-value below 0.05 means that rises and cuts are different. Notebook 02 has the same table for gasoline, without taxes and with other numbers of weeks.
+A p-value below 0.05 means that rises and cuts are different.
+
+## Does it hold?
+
+- **Different models:** for diesel, the p-value for the first three weeks stays at 0.005 or below without taxes, with 2, 4 or 6 weeks of lags, and with 3 lags of the pump price.
+- **Related errors:** in the main model the errors are still related from week to week. Adding lags of the pump price solves it for diesel, and the result is the same. It does not solve it for gasoline.
+- **Crisis against normal years:** the two groups are different from each other (z = 2.26), not just one significant and the other not.
+- **A few weeks matter:** without the 10 most influential weeks, all in 2022 and 2026, the p-value goes up to 0.10. The delay comes from the big swings.
 
 ## Limits
 
@@ -70,6 +81,10 @@ A p-value below 0.05 means that rises and cuts are different. Notebook 02 has th
     figures/           charts
 
 To run it, install `requirements.txt` and run the notebooks in order.
+
+## Reference
+
+Bacon, R. W. (1991). Rockets and feathers: the asymmetric speed of adjustment of UK retail gasoline prices to cost changes. *Energy Economics*, 13(3), 211 to 218.
 
 ## Data
 
