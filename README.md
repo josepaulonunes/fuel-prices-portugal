@@ -32,7 +32,7 @@ Below 0.05, rises and cuts are different. The first result holds without taxes a
 ## Limits
 
 - The three week delay comes from the big swings. Without the 10 most influential weeks, the p-value goes up to 0.10.
-- I separated 2022 and 2026 after seeing the first results, and they are only 90 weeks.
+- I separated 2022 and 2026 after seeing the first results. Splitting the weeks by how much the cost had been moving, without choosing years, gives the same answer.
 - These are national averages, and the reference price is not what each company really pays.
 
 ## Data
