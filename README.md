@@ -2,7 +2,7 @@
 
 Do petrol stations raise prices quickly and cut them slowly? I tested it with weekly data from 2019 to September 2026.
 
-**For diesel, partly.** Cuts reach the pump about a week late in normal years, and about three weeks late in 2022 and 2026, when prices jumped. In the end they arrive in full. For gasoline I found no clear difference.
+**For diesel, partly.** Cuts reach the pump about a week late in normal years, and about three weeks late in 2022 and 2026, when prices jumped. In the end almost all of it arrives. For gasoline I found no clear difference.
 
 ![Diesel, rises and cuts week by week](figures/rises_and_cuts.png)
 
@@ -33,6 +33,7 @@ Below 0.05, rises and cuts are different. The first result holds without taxes a
 
 - The three week delay comes from the big swings. Without the 10 most influential weeks, the p-value goes up to 0.10.
 - I separated 2022 and 2026 after seeing the first results. Splitting the weeks by how much the cost had been moving, without choosing years, gives the same answer.
+- Nine weeks are missing from the bulletin. Without the weeks they affect, the delay is the same, but the total is less clear: 92% of a cut arrives, against 100% of a rise (p = 0.02).
 - These are national averages, and the reference price is not what each company really pays.
 
 ## Data
